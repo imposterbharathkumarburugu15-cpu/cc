@@ -17,3 +17,11 @@ Thumbs.db
 .agent/
 .repowise/
 public/plugins/
+
+# Runtime data, SQLite & Uploads
+data/
+uploads/
+*.db
+*.sqlite
+*.sqlite3
+recovery-events.jsonl

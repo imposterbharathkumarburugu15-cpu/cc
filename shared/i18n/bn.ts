@@ -102,9 +102,11 @@ export const BN_STRINGS: UIStrings = {
   },
   verificationStatus: {
     pending: 'পর্যালোচনা বাকি',
+    needs_verification: 'যাচাই প্রয়োজন',
     confirmed: 'নিশ্চিত',
     edited: 'সম্পাদিত ও নিশ্চিত',
     rejected: 'বাতিল',
+    escalated: 'উচ্চতর স্তরে প্রেরিত',
   },
   map: {
     heading: 'যাচাইকৃত সেক্টর মানচিত্র',

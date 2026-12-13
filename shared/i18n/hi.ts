@@ -101,9 +101,11 @@ export const HI_STRINGS: UIStrings = {
   },
   verificationStatus: {
     pending: 'समीक्षा लंबित',
+    needs_verification: 'सत्यापन आवश्यक',
     confirmed: 'पुष्ट',
     edited: 'संपादित व पुष्ट',
     rejected: 'अस्वीकृत',
+    escalated: 'उच्च स्तर पर भेजा गया',
   },
   map: {
     heading: 'सत्यापित सेक्टर मानचित्र',

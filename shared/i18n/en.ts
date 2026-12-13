@@ -104,9 +104,11 @@ export const EN_STRINGS: UIStrings = {
   },
   verificationStatus: {
     pending: 'Pending Review',
+    needs_verification: 'Needs Verification',
     confirmed: 'Confirmed',
     edited: 'Edited & Confirmed',
     rejected: 'Rejected',
+    escalated: 'Escalated',
   },
   map: {
     heading: 'Verified Sector Map',

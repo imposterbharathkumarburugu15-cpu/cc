@@ -194,3 +194,28 @@ export function escapeForPromptDelimiter(text: string): string {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
 }
+
+const SECRET_TOKEN_PATTERNS: ReadonlyArray<{ regex: RegExp; label: string }> = [
+  { regex: /\bAIza[0-9A-Za-z\-_]{20,}\b/g, label: '[REDACTED_SECRET]' },
+  { regex: /\bsk-[A-Za-z0-9\-_]{16,}\b/g, label: '[REDACTED_SECRET]' },
+  { regex: /\bBearer\s+[A-Za-z0-9\-_.=+/]{12,}\b/gi, label: 'Bearer [REDACTED_TOKEN]' },
+];
+
+/** Scrubs accidental API keys or bearer tokens from logs/audit payloads. */
+export function redactSecrets(input: string): string {
+  let out = input;
+  for (const { regex, label } of SECRET_TOKEN_PATTERNS) {
+    out = out.replace(regex, label);
+  }
+  return out;
+}
+
+/** Strips path separators and unsafe characters from uploaded filenames. */
+export function sanitizeUploadFilename(filename: string): string {
+  const base = filename.split(/[\\/]/).pop() ?? 'upload.bin';
+  const cleaned = base
+    .replace(ZERO_WIDTH_AND_BIDI_RE, '')
+    .replace(/[^A-Za-z0-9._-]/g, '_')
+    .replace(/^\.+/, '');
+  return cleaned.slice(0, 120) || 'upload.bin';
+}
